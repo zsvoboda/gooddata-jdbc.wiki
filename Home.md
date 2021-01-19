@@ -2,7 +2,7 @@
 JDBC driver for accessing GoodData workspace data using the 
 standard JDBC protocol.
 
-![](/images/dbeaver.png)
+![](images/dbeaver.png)
 
 ## Getting Started
 
