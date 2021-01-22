@@ -109,11 +109,15 @@ I'll need a view for every ```PRODUCT_CATEGORY```. Moreover, If I want to aggreg
 There are quite a few things to cut off. I'll need a new abstraction called metric here. I'd reuse SQL syntax here and do something like this:
 
 ```
-CREATE METRIC "REVENUE (Home)" AS SELECT SUM(ORDER_QUANTITY * PRODUCT_PRICE) WHERE PRODUCT_CATEGORY = 'Home';
+CREATE METRIC "REVENUE (Home)" AS 
+        SELECT SUM(ORDER_QUANTITY * PRODUCT_PRICE)
+                WHERE PRODUCT_CATEGORY = 'Home';
 ```
 
 ```
-CREATE METRIC "REVENUE (Outdoor)" AS SELECT SUM(ORDER_QUANTITY * PRODUCT_PRICE) WHERE PRODUCT_CATEGORY = 'Outdoor';
+CREATE METRIC "REVENUE (Outdoor)" AS 
+        SELECT SUM(ORDER_QUANTITY * PRODUCT_PRICE) 
+                WHERE PRODUCT_CATEGORY = 'Outdoor';
 ```
 
 and then the final query would be:
