@@ -104,6 +104,8 @@ SELECT O.CUSTOMER_CITY, SUM(O.ORDER_AMOUNT), SUM(H.ORDER_AMOUNT)
 
 I'll need a view for every ```PRODUCT_CATEGORY```. Moreover, If I want to aggregate the revenue by the ```ORDER_DATE``` instead of the ```CUSTOMER_CITY```, I'll need another set of views. 
 
+## Representing reusable aggregations with Metric
+
 There are quite a few things to cut off. I'll need a new abstraction called metric here. I'd reuse SQL syntax here and do something like this:
 
 ```
