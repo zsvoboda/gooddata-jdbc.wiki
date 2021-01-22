@@ -41,7 +41,7 @@ SELECT STRFTIME('%Y/%m', ORDER_DATE), SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORD
 
 The aggregation queries have a lot in common. However, with SQL, I always need to write the correct joins, grouping, etc.  
 
-## Better way?
+## Is there a better way?
 
 Let me look at the three scenarios above from a more high-level perspective. In all cases, we work with the same number, the ```SUM(ORDER_QUANTITY * PRODUCT_PRICE)``` that we want to aggregate by ```PRODUCT_NAME```, ```CUSTOMER_CITY```, or by the ```ORDER_DATE```. Let's call it REVENUE for now. Wouldn't it be great if SQL had a good, simple representation for the REVENUE? A representation that I can reuse in a simple way in all queries above to make them much simpler? I wish I can make these queries as simple as this:
 
@@ -56,6 +56,12 @@ SELECT CUSTOMER_CITY, REVENUE
 ```
 SELECT STRFTIME('%Y/%m', ORDER_DATE)
 ```
+
+### Get rid of the joins
+The first thing that I'd get rid of are the joins. They are always the same. I'd like to define them in the SQL data model once and don't specify it in every query. I can perhaps use referential integrity constraints (primary keys and foreign keys) for the definition and preprocess the simplified queries to enrich them with the ```JOIN``` conditions inferred from the foreign keys. Check.
+
+### Remove the GROUP BYs
+The SQL ```GROUP BY``` clauses can also be generated. I can perhaps use the supported SQL syntax ```GROUP BY 1,2,3,...``` to make the preprocessing simpler. Check.
 
 
 
