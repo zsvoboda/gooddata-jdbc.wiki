@@ -63,6 +63,45 @@ The first thing that I'd get rid of are the joins. They are always the same. I'd
 ### Remove the GROUP BYs
 The SQL ```GROUP BY``` clauses can also be generated. I can perhaps use the supported SQL syntax ```GROUP BY 1,2,3,...``` to make the preprocessing simpler. Check.
 
+## Going further
+The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? In SQL, I'd first do two queries. One for each product category. I'll use SQL views, because I'll need to join these queries later:
+
+```
+CREATE VIEW REVENUE_HOME AS SELECT PRODUCT_ID, PRODUCT_NAME, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
+	FROM ORDER_LINES O 
+	JOIN PRODUCT P 
+		ON (P.PRODUCT_ID = O.PRODUCT_ID) 
+        JOIN CUSTOMER C
+		ON (C.CUSTOMER_ID = O.PRODUCT_ID)                  
+        WHERE PRODUCT_CATEGORY = 'Home'
+	GROUP BY PRODUCT_ID, PRODUCT_NAME 
+	ORDER BY 1 ASC;
+```
+
+ and
+
+```
+CREATE VIEW REVENUE_OUTDOOR AS SELECT PRODUCT_ID, PRODUCT_NAME, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
+	FROM ORDER_LINES O 
+	JOIN PRODUCT P 
+		ON (P.PRODUCT_ID = O.PRODUCT_ID) 
+        JOIN CUSTOMER C
+		ON (C.CUSTOMER_ID = O.PRODUCT_ID)                  
+        WHERE PRODUCT_CATEGORY = 'Outdoor'
+	GROUP BY PRODUCT_ID, PRODUCT_NAME 
+	ORDER BY 1 ASC;
+```
+
+Then I need to join both views together and aggregate them by the ```CUSTOMER_CITY```:
+
+```
+SELECT REVENUE_OUTDOOR.CUSTOMER_CITY, SUM(REVENUE_OUTDOOR.ORDER_AMOUNT), SUM(REVENUE_HOME.ORDER_AMOUNT) 
+        FROM REVENUE_OUTDOOR O
+        JOIN REVENUE_HOME H 
+		ON (H.CUSTOMER_CITY = O.CUSTOMER_CITY)
+        GROUP BY 1;        
+```
+
 
 
 
