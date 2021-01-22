@@ -95,12 +95,14 @@ CREATE VIEW REVENUE_OUTDOOR AS SELECT PRODUCT_ID, PRODUCT_NAME, CUSTOMER_CITY, S
 Then I need to join both views together and aggregate them by the ```CUSTOMER_CITY```:
 
 ```
-SELECT REVENUE_OUTDOOR.CUSTOMER_CITY, SUM(REVENUE_OUTDOOR.ORDER_AMOUNT), SUM(REVENUE_HOME.ORDER_AMOUNT) 
+SELECT O.CUSTOMER_CITY, SUM(O.ORDER_AMOUNT), SUM(H.ORDER_AMOUNT) 
         FROM REVENUE_OUTDOOR O
         JOIN REVENUE_HOME H 
 		ON (H.CUSTOMER_CITY = O.CUSTOMER_CITY)
-        GROUP BY 1;        
+        GROUP BY O.CUSTOMER_CITY;        
 ```
+
+There are quite a few things to cut off. I'll need a view for every ```PRODUCT_CATEGORY```. Moreover, If I want to aggregate the revenue by the ```ORDER_DATE``` instead of the ```CUSTOMER_CITY```, I'll need another set of views. 
 
 
 
