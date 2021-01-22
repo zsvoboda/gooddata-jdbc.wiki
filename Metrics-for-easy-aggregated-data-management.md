@@ -4,7 +4,7 @@ SQL is great for working with raw data. SELECTs, INSERTs, DELETEs, and UPDATES w
 ## Working with aggregated data in SQL 
 I have the following data model:
 
-![](/images/demo.data.model.png)
+![](images/demo.data.model.png)
 
 
 
