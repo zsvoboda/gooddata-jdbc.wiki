@@ -43,7 +43,7 @@ The aggregation queries have a lot in common. However, with SQL, I always need t
 
 ## Is there a better way?
 
-Let me look at the three scenarios above from a more high-level perspective. In all cases, we work with the same number, the ```SUM(ORDER_QUANTITY * PRODUCT_PRICE)``` that we want to aggregate by ```PRODUCT_NAME```, ```CUSTOMER_CITY```, or by the ```ORDER_DATE```. Let's call it REVENUE for now. Wouldn't it be great if SQL had a good, simple representation for the REVENUE? A representation that I can reuse in a simple way in all queries above to make them much simpler? I wish I can make these queries as simple as this:
+Let me look at the three scenarios above from a more high-level perspective. In all cases, we work with the same number, the ```SUM(ORDER_QUANTITY * PRODUCT_PRICE)``` that we want to aggregate by ```PRODUCT_NAME```, ```CUSTOMER_CITY```, or by the ```ORDER_DATE```. Let's call it ```REVENUE``` for now. Wouldn't it be great if SQL had a good, simple representation for the REVENUE? A representation that I can reuse in a simple way in all queries above to make them much simpler? I wish I can make these queries as simple as this:
 
 ```
 SELECT PRODUCT_NAME, REVENUE
@@ -63,7 +63,7 @@ The first thing that I'd get rid of are the joins. They are always the same. I'd
 ### Remove the GROUP BYs
 The SQL ```GROUP BY``` clauses can also be generated. I can perhaps use the supported SQL syntax ```GROUP BY 1,2,3,...``` to make the preprocessing simpler. Check.
 
-## Going further
+## Multiple aggregations
 The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? In SQL, I'd first do two queries. One for each product category. I'll use SQL views, because I'll need to join these queries later:
 
 ```
@@ -102,7 +102,31 @@ SELECT O.CUSTOMER_CITY, SUM(O.ORDER_AMOUNT), SUM(H.ORDER_AMOUNT)
         GROUP BY O.CUSTOMER_CITY;        
 ```
 
-There are quite a few things to cut off. I'll need a view for every ```PRODUCT_CATEGORY```. Moreover, If I want to aggregate the revenue by the ```ORDER_DATE``` instead of the ```CUSTOMER_CITY```, I'll need another set of views. 
+I'll need a view for every ```PRODUCT_CATEGORY```. Moreover, If I want to aggregate the revenue by the ```ORDER_DATE``` instead of the ```CUSTOMER_CITY```, I'll need another set of views. 
+
+There are quite a few things to cut off. I'll need a new abstraction called metric here. I'd reuse SQL syntax here and do something like this:
+
+```
+CREATE METRIC "REVENUE (Home)" AS SELECT SUM(ORDER_QUANTITY * PRODUCT_PRICE) WHERE PRODUCT_CATEGORY = 'Home';
+```
+
+```
+CREATE METRIC "REVENUE (Outdoor)" AS SELECT SUM(ORDER_QUANTITY * PRODUCT_PRICE) WHERE PRODUCT_CATEGORY = 'Outdoor';
+```
+
+and then the final query would be:
+
+```
+SELECT CUSTOMER_CITY, "REVENUE (Outdoor)", "REVENUE (Home)"
+```
+
+If I need the aggregation by the ```ORDER_DATE```, I can simply reuse both metrics 
+
+```
+SELECT ORDER_DATE, "REVENUE (Outdoor)", "REVENUE (Home)"
+```
+
+No views per query, and simple one-liners that reuse my definitions across multiple queries.
 
 
 
