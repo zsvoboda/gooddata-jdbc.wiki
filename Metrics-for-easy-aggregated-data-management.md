@@ -16,6 +16,7 @@ SELECT PRODUCT_NAME, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT
 	GROUP BY PRODUCT_NAME 
 	ORDER BY 1 ASC;
 ```
+
 Similarly, if I want to slice the sales by customer's city, I get: 
 
 ```
@@ -26,7 +27,9 @@ SELECT CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT
 	GROUP BY CUSTOMER_CITY 
 	ORDER BY 1 ASC;
 ```
-Same for trending sales by month:
+
+Same for trending sales by month (I use the SQLite date formatting):
+
 ```
 SELECT STRFTIME('%Y/%m', ORDER_DATE), SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
 	FROM ORDER_LINES O 
@@ -35,6 +38,27 @@ SELECT STRFTIME('%Y/%m', ORDER_DATE), SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORD
 	GROUP BY 1 
 	ORDER BY 1 ASC;
 ```
+
+The aggregation queries have a lot in common. However, with SQL, I always need to write the correct joins, grouping, etc.  
+
+## Better way?
+
+Let me look at the three scenarios above from a more high-level perspective. In all cases, we work with the same number, the ```SUM(ORDER_QUANTITY * PRODUCT_PRICE)``` that we want to aggregate by ```PRODUCT_NAME```, ```CUSTOMER_CITY```, or by the ```ORDER_DATE```. Let's call it REVENUE for now. Wouldn't it be great if SQL had a good, simple representation for the REVENUE? A representation that I can reuse in a simple way in all queries above to make them much simpler? I wish I can make these queries as simple as this:
+
+```
+SELECT PRODUCT_NAME, REVENUE
+```
+
+```
+SELECT CUSTOMER_CITY, REVENUE
+```
+
+```
+SELECT STRFTIME('%Y/%m', ORDER_DATE)
+```
+
+
+
 
 
 
