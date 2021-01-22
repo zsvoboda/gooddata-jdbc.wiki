@@ -123,13 +123,13 @@ CREATE METRIC "REVENUE (Outdoor)" AS
 and then the final query would be:
 
 ```
-SELECT CUSTOMER_CITY, "REVENUE (Outdoor)", "REVENUE (Home)"
+SELECT CUSTOMER_CITY, "REVENUE (Outdoor)", "REVENUE (Home)";
 ```
 
 If I need the aggregation by the ```ORDER_DATE```, I can simply reuse both metrics 
 
 ```
-SELECT ORDER_DATE, "REVENUE (Outdoor)", "REVENUE (Home)"
+SELECT ORDER_DATE, "REVENUE (Outdoor)", "REVENUE (Home)";
 ```
 
 No views per query, and simple one-liners that reuse my definitions across multiple queries.
