@@ -1,5 +1,7 @@
 SQL is great for working with raw data. SELECTs, INSERTs, DELETEs, and UPDATES work great for the CRUD (Create, Read, Update, Delete) operations. However, SQL sucks when you start working with aggregated data. Let me demonstrate it on a simple sales orders example. You'll be able to try it yourself with a simple SQLite setup described below.  
 
+Here are two tutorials that show how to setup [DBeaver with SQLite to run all the SQL queries](https://github.com/zsvoboda/gooddata-jdbc/wiki/Data-aggregation-in-SQL-Tutorial) and [GoodData XAE (Extensible Analytical Engine) to execute the metric queries](). 
+
 ## Working with aggregated data in SQL 
 I have the following data model:
 
@@ -209,7 +211,7 @@ My take is that the key problem is that SQL doesn't have any representation for 
 
 I used GoodData XAE (Extensible Analytics Engine) definitions in this article. You can try this metric implementation yourself. Sign up for [FREE](https://www.gooddata.com/free) tier of GoodData platform. You can also use the experimental [JDBC driver](https://github.com/zsvoboda/gooddata-jdbc) that I wrote to create and execute metrics from a SQL query console like [DBeaver](https://dbeaver.io/) or [JetBrains DataGrip](https://www.jetbrains.com/datagrip]). 
 
-I also wrote a brief tutorial based on this article that shows how to set up GoodData XAE, connect it to DBeaver to create and execute the metrics described above. [Another tutorial](https://github.com/zsvoboda/gooddata-jdbc/wiki/Data-aggregation-in-SQL-Tutorial) shows how to setup DBeaver with SQLLite to run the SQL queries from this article.     
+I also wrote a [brief tutorial]() based on this article that shows how to set up GoodData XAE, connect it to DBeaver to create and execute the metrics described above. [Another tutorial](https://github.com/zsvoboda/gooddata-jdbc/wiki/Data-aggregation-in-SQL-Tutorial) shows how to setup DBeaver with SQLLite to run the SQL queries from this article.     
 
 
 
