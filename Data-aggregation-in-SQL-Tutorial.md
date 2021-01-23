@@ -1,7 +1,7 @@
 This tutorial describes how to run the examples from the [SQL and aggregated data: is there a better way?
 ](SQL-and-aggregated-data:-is-there-a-better-way%3F) article. 
 
-# TLDR Quick Setup
+# Files
 
 I use [DBeaver](https://dbeaver.io/) console and [SQLite](https://www.sqlite.org/index.html) database engine. You can download the [SQLite database file](https://github.com/zsvoboda/gooddata-jdbc/blob/main/data/sqlite/orders.db) with the tutorial data. Also, you can find all SQL statements used in this tutorial in this [script file](https://github.com/zsvoboda/gooddata-jdbc/blob/main/scripts/orders.sql). 
 
@@ -18,7 +18,7 @@ or download the repository files as a [ZIP file](https://github.com/zsvoboda/goo
 
 # Download DBeaver
 
-Download [DBeaver](https://dbeaver.io/download/) for your operating system and install it.
+Download [DBeaver](https://dbeaver.io/download/) for your operating system and install it. Browse the [DBeaver documentation](https://github.com/dbeaver/dbeaver/wiki) if you run into trouble. 
 
 # Setup SQLite database in DBeaver
 
@@ -33,6 +33,10 @@ Start DBeaver and create a new connection _Database / New Database Connection_
 # Select the ```orders.db``` file 
 
 ![](images/dbeaver.orders.db.file.png)
+
+# Run the SQL statements 
+
+All SQL statements are in [this script file](https://github.com/zsvoboda/gooddata-jdbc/blob/main/scripts/orders.sql).
 
 
 
