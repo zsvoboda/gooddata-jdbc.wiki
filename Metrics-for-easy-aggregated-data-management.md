@@ -111,7 +111,7 @@ I'll need a view for every ```PRODUCT_CATEGORY``` value. Moreover, If I want to 
 
 ### Metric's WHERE clause
 
-My new metric can support ```WHERE``` clause. Then the views and queries above would read like this: 
+The metric can support ```WHERE``` clause. Then the views and queries above would read like this: 
 
 ```
 CREATE METRIC "REVENUE (Home)" AS 
@@ -171,12 +171,49 @@ CREATE VIEW REVENUE_BY_PRODUCT_CATEGORY_AND_CITY
 and divide the ```ORDER_AMOUNT``` by the ```BASE_AMOUNT``` in both view join:
 
 ```
-SELECT RPC.CUSTOMER_CITY, PRODUCT_CATEGORY, SUM(ORDER_AMOUNT), MAX(BASE_AMOUNT)
+SELECT RPC.CUSTOMER_CITY, PRODUCT_CATEGORY, SUM(ORDER_AMOUNT), MAX(BASE_AMOUNT), SUM(ORDER_AMOUNT) / MAX(BASE_AMOUNT) 
 	FROM REVENUE_BY_PRODUCT_CATEGORY_AND_CITY RPC
 		JOIN REVENUE_BY_CITY RC 
 			ON RC.CUSTOMER_CITY = RPC.CUSTOMER_CITY
 	GROUP BY RPC.CUSTOMER_CITY, PRODUCT_CATEGORY;
 ```
+
+Again, I needed to create two very aggregation specific views and join them.
+  
+### Metric's BY clause - forcing aggregation
+
+The metric can force (or lock) aggregation on a certain level. Let's create a metric that computes the total revenue by ```CUSTOMER_CITY```:
+
+```
+CREATE METRIC "REVENUE BY CITY" AS 
+	SELECT "REVENUE" BY "CUSTOMER_CITY" ALL OTHER;
+```
+
+then reuse the ```REVENUE``` metric created above and compute the share:
+
+```
+CREATE METRIC "REVENUE PRODUCT_CATEGORY % IN CITY" AS 
+	SELECT "REVENUE" / "REVENUE BY CITY" BY "CUSTOMER_CITY";
+``` 
+
+And the final aggregation query:
+
+```
+SELECT "CUSTOMER_CITY", "PRODUCT_CATEGORY", "REVENUE", "REVENUE BY CITY", "REVENUE PRODUCT_CATEGORY % IN CITY"
+```
+
+Again, much simpler and both new metrics can be reused for computing the fractions not only by the ```PRODUCT_CATEGORY``` but by any other column (e.g. ```PRODUCT``` or ```ORDER_DATE```).
+
+# Summary
+
+My take is that the key problem is that SQL doesn't have any representation for aggregated numbers. Do you have any idea how to elegantly implement the metric in SQL? Do you know a product or technology that somewhat extends SQL with a concept similar to the metric concept described in this article?  
+
+I used GoodData XAE (Extensible Analytics Engine) definitions in this article. You can try this metric implementation yourself. Sign up for (FREE)[https://www.gooddata.com/free] tier of GoodData platform. You can also use the experimental (JDBC driver)[https://github.com/zsvoboda/gooddata-jdbc] that I wrote together with a JDBC based SQL query console (I like (DBeaver)[https://dbeaver.io/] and know (JetBrains DataGrip)[https://www.jetbrains.com/datagrip]). I'll write a quick brief tutorial based on this article that shows how to set up GoodData XAE and connect it to DBeaver. I'll also share an SQLLite database that I used for validating the SQL queries in this article.     
+
+
+
+
+ 
 
 
 
