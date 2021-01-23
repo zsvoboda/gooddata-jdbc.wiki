@@ -207,7 +207,9 @@ Again, much simpler and both new metrics can be reused for computing the fractio
 
 My take is that the key problem is that SQL doesn't have any representation for aggregated numbers. Do you have any idea how to elegantly implement the metric in SQL? Do you know a product or technology that somewhat extends SQL with a concept similar to the metric concept described in this article?  
 
-I used GoodData XAE (Extensible Analytics Engine) definitions in this article. You can try this metric implementation yourself. Sign up for [FREE](https://www.gooddata.com/free) tier of GoodData platform. You can also use the experimental [JDBC driver](https://github.com/zsvoboda/gooddata-jdbc) that I wrote together with a JDBC based SQL query console (I like [DBeaver](https://dbeaver.io/) and know [JetBrains DataGrip](https://www.jetbrains.com/datagrip]). I'll write a quick brief tutorial based on this article that shows how to set up GoodData XAE and connect it to DBeaver. I'll also share an SQLLite database that I used for validating the SQL queries in this article.     
+I used GoodData XAE (Extensible Analytics Engine) definitions in this article. You can try this metric implementation yourself. Sign up for [FREE](https://www.gooddata.com/free) tier of GoodData platform. You can also use the experimental [JDBC driver](https://github.com/zsvoboda/gooddata-jdbc) that I wrote to create and execute metrics from a SQL query console like [DBeaver](https://dbeaver.io/) or [JetBrains DataGrip](https://www.jetbrains.com/datagrip]). 
+
+I also wrote a brief tutorial based on this article that shows how to set up GoodData XAE, connect it to DBeaver to create and execute the metrics described above. [Another tutorial](https://github.com/zsvoboda/gooddata-jdbc/wiki/Data-aggregation-in-SQL-Tutorial) shows how to setup DBeaver with SQLLite to run the SQL queries from this article.     
 
 
 
