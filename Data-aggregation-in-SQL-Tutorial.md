@@ -1,5 +1,4 @@
-This tutorial describes how to run the examples from the [SQL and aggregated data: is there a better way?
-](SQL-and-aggregated-data:-is-there-a-better-way%3F) article. 
+This tutorial describes how to run the SQL-based examples from [this article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F). 
 
 # Files
 
