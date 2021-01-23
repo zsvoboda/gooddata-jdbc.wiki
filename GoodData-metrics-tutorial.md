@@ -21,7 +21,7 @@ Click on the Import CSV files button
 
 The LDM captures relationships between data, for your metric definitions and selects don't have to specify joins. 
 
-## Create CUSTOMER dataset 
+## Create _CUSTOMER_ dataset 
 
 Drop the CUSTOMER.csv file on the dialog
 
@@ -33,7 +33,7 @@ Name the new dataset _CUSTOMER_ (capital letters) and select name and type for t
 
 - _CUSTOMER_ID_: Primary key
 - _CUSTOMER_NAME_: Attribute
-- _CUSTOMER_CITYv: Attribute
+- _CUSTOMER_CITY_: Attribute
 - _CUSTOMER_REGION_: Attribute
 - _CUSTOMER_STATE_: Attribute
 
@@ -43,7 +43,56 @@ Your LDM should look like this
 
 ![](images/canvas.1.png)
 
-## Create PRODUCT dataset 
+## Create _PRODUCT_ dataset 
 
-Again, drop the PRODUCT.csv file on the LDM canvas, name the new dataset _PRODUCT_
+Again, drop the PRODUCT.csv file on the LDM canvas, name the new dataset _PRODUCT_. Name and type the columns:
+
+- _PRODUCT_ID_: Primary key
+- _PRODUCT_NAME_: Attribute
+- _PRODUCT_CATEGORY_: Attribute
+- _PRODUCT_PRICE_: Measure
+
+![](images/product.editor.png)
+
+Your LDM should look like this
+
+![](images/canvas.2.png)
+
+## Create _ORDER_LINES_ dataset
+
+Finally, drop the ORDER_LINES.csv file on the LDM canvas. Name the new dataset _ORDER_LINES_ and set up it's columns in the following way:
+
+- _ORDER_LINES_ID_: Primary key
+- _ORDER_ID_: Attribute
+- _PRODUCT_: Reference to the _PRODUCT_ dataset
+- _CUSTOMER_: Reference to the _CUSTOMER_ dataset
+- _ORDER_STATUS_: Attribute
+- _ORDER_DATE_: Date (yyyy-MM-dd)
+- _ORDER_QUANTITY_: Measure
+
+![](images/order.line.editor.png)
+
+### Selecting references to other datasets
+
+Select the _PRODUCT_ dataset reference 
+
+![](images/reference.product.png)
+
+Select the _CUSTOMER_ dataset reference 
+
+![](images/reference.customer.png)
+
+## Publish the LDM
+
+Your final LDM should look like this
+
+![](images/canvas.3.png)
+
+Publish the LDM by clicking on the _Publish_ button.
+
+![](images/canvas.3.png)
+
+
+
+
 
