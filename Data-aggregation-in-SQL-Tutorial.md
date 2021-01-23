@@ -1,0 +1,2 @@
+This tutorial describes how to run the examples from the [SQL and aggregated data: is there a better way?
+](SQL-and-aggregated-data:-is-there-a-better-way%3F) article. I use (DBeaver)[https://dbeaver.io/] console and (SQLite)[https://www.sqlite.org/index.html] database engine. You can download the (SQLite database file)[https://github.com/zsvoboda/gooddata-jdbc/blob/main/data/sqlite/orders.db] with the tutorial data. Also, you can find all SQL statements used in this tutorial in this (script file)[https://github.com/zsvoboda/gooddata-jdbc/blob/main/scripts/orders.sql]. 
