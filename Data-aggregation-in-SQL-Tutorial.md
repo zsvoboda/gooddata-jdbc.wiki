@@ -35,7 +35,7 @@ Start DBeaver and create a new connection _Database / New Database Connection_
 
 # Run the SQL statements 
 
-All SQL statements are in [this script file](https://github.com/zsvoboda/gooddata-jdbc/blob/main/scripts/orders.sql).
+All SQL statements are in [this script file](https://github.com/zsvoboda/gooddata-jdbc/blob/main/scripts/orders.sql). Read the [original article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F) for the query descriptions.
 
 
 
