@@ -67,37 +67,36 @@ The SQL ```GROUP BY``` clauses can also be generated. I can perhaps use the supp
 The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? In SQL, I'd first do two queries. One for each product category. I'll use SQL views, because I'll need to join these queries later:
 
 ```
-CREATE VIEW REVENUE_HOME AS SELECT PRODUCT_ID, PRODUCT_NAME, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
-	FROM ORDER_LINES O 
-	JOIN PRODUCT P 
-		ON (P.PRODUCT_ID = O.PRODUCT_ID) 
-        JOIN CUSTOMER C
-		ON (C.CUSTOMER_ID = O.PRODUCT_ID)                  
-        WHERE PRODUCT_CATEGORY = 'Home'
-	GROUP BY PRODUCT_ID, PRODUCT_NAME;
+CREATE VIEW REVENUE_HOME 
+	AS SELECT PRODUCT_CATEGORY, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
+		FROM ORDER_LINES O 
+			JOIN PRODUCT P 
+				ON P.PRODUCT_ID = O.PRODUCT_ID AND PRODUCT_CATEGORY = 'Home'
+        	JOIN CUSTOMER C
+				ON C.CUSTOMER_ID = O.CUSTOMER_ID                  
+		GROUP BY PRODUCT_CATEGORY, CUSTOMER_CITY;
 ```
 
  and
 
 ```
-CREATE VIEW REVENUE_OUTDOOR AS SELECT PRODUCT_ID, PRODUCT_NAME, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
-	FROM ORDER_LINES O 
-	JOIN PRODUCT P 
-		ON (P.PRODUCT_ID = O.PRODUCT_ID) 
-        JOIN CUSTOMER C
-		ON (C.CUSTOMER_ID = O.PRODUCT_ID)                  
-        WHERE PRODUCT_CATEGORY = 'Outdoor'
-	GROUP BY PRODUCT_ID, PRODUCT_NAME;
+CREATE VIEW REVENUE_OUTDOOR 
+	AS SELECT PRODUCT_CATEGORY, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
+		FROM ORDER_LINES O 
+			JOIN PRODUCT P 
+				ON P.PRODUCT_ID = O.PRODUCT_ID AND PRODUCT_CATEGORY = 'Outdoor'
+        	JOIN CUSTOMER C
+				ON C.CUSTOMER_ID = O.CUSTOMER_ID                  
+		GROUP BY PRODUCT_CATEGORY, CUSTOMER_CITY;
 ```
 
 Then I need to join both views together and aggregate them by the ```CUSTOMER_CITY```:
 
 ```
-SELECT O.CUSTOMER_CITY, SUM(O.ORDER_AMOUNT), SUM(H.ORDER_AMOUNT) 
-        FROM REVENUE_OUTDOOR O
-        JOIN REVENUE_HOME H 
-		ON (H.CUSTOMER_CITY = O.CUSTOMER_CITY)
-        GROUP BY O.CUSTOMER_CITY;        
+SELECT O.CUSTOMER_CITY, SUM(O.ORDER_AMOUNT), SUM(H.ORDER_AMOUNT)
+	FROM REVENUE_OUTDOOR O
+		JOIN REVENUE_HOME H ON H.CUSTOMER_CITY = O.CUSTOMER_CITY
+	GROUP BY O.CUSTOMER_CITY;         
 ```
 
 I'll need a view for every ```PRODUCT_CATEGORY```. Moreover, If I want to aggregate the revenue by the ```ORDER_DATE``` instead of the ```CUSTOMER_CITY```, I'll need another set of views. 
