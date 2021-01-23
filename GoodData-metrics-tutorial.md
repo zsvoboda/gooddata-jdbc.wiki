@@ -3,6 +3,20 @@ This tutorial describes how to run the metric-based examples from [this article]
 # Sign up with GoodData FREE
 Register for a new account with [GoodData FREE](https://www.gooddata.com/free).
 
+# Check out the CSV files
+
+You'll need three CSV files to setup the GoodData XAE. 
+
+- [CUSTOMER.CSV](https://github.com/zsvoboda/gooddata-jdbc/blob/main/data/csv/CUSTOMER.csv)
+- [PRODUCT.CSV](https://github.com/zsvoboda/gooddata-jdbc/blob/main/data/csv/PRODUCT.csv)
+- [ORDER_LINES.CSV](https://github.com/zsvoboda/gooddata-jdbc/blob/main/data/csv/ORDER_LINES.csv)
+
+Download them one by one or checkout the whole repository using git:
+
+```
+git clone https://github.com/zsvoboda/gooddata-jdbc.git
+```
+
 # Create a new workspace
 Create a new workspace in your GoodData account.
 
@@ -91,6 +105,10 @@ Your final LDM should look like this
 Publish the LDM by clicking on the _Publish_ button.
 
 ![](images/publish.ldm.png)
+
+Make sure that the _Upload data from imported CSV files_ checkbox remains checked before pushing the _Publish_ button.
+
+![](images/publish.dialog.png)
 
 
 
