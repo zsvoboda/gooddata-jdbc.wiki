@@ -90,7 +90,7 @@ Your final LDM should look like this
 
 Publish the LDM by clicking on the _Publish_ button.
 
-![](images/canvas.3.png)
+![](images/publish.ldm.png)
 
 
 
