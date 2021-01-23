@@ -71,7 +71,7 @@ SELECT CUSTOMER_CITY, REVENUE
 SELECT STRFTIME('%Y/%m', ORDER_DATE), REVENUE
 ```
 
-## Multiple aggregations
+## Multiple aggregations in one query
 The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? In SQL, I'd first do two queries. One for each product category. I'll use SQL views, because I'll need to join these queries later:
 
 ```
