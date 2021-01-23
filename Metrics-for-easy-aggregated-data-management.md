@@ -43,7 +43,21 @@ The aggregation queries have a lot in common. However, with SQL, I always need t
 
 ## Is there a better way?
 
-Let me look at the three scenarios above from a more high-level perspective. In all cases, we work with the same number, the ```SUM(ORDER_QUANTITY * PRODUCT_PRICE)``` that we want to aggregate by ```PRODUCT_NAME```, ```CUSTOMER_CITY```, or by the ```ORDER_DATE```. Let's call it ```REVENUE``` for now. Wouldn't it be great if SQL had a good, simple representation for the REVENUE? A representation that I can reuse in a simple way in all queries above to make them much simpler? I wish I can make these queries as simple as this:
+Let me look at the three scenarios above from a more high-level perspective. In all cases, we work with the same number, the ```SUM(ORDER_QUANTITY * PRODUCT_PRICE)``` that we want to aggregate by ```PRODUCT_NAME```, ```CUSTOMER_CITY```, or by the ```ORDER_DATE```. Let's call it ```REVENUE``` for now. Wouldn't it be great if SQL had a good, simple representation for the REVENUE? A representation that I can reuse in a simple way in all queries above to make them much simpler? For example:
+
+```
+CREATE METRIC "REVENUE" AS 
+	SELECT SUM("ORDER_QUANTITY" * "PRODUCT_PRICE");
+```
+
+### Get rid of the joins
+The next thing that I'd like to get rid of are the joins. They are always the same. I'd like to define them in the SQL data model once and don't specify it in every query. I can perhaps use referential integrity constraints (primary keys and foreign keys) for the definition and preprocess the simplified queries to enrich them with the ```JOIN``` conditions inferred from the foreign keys.
+
+### Remove the GROUP BYs
+The SQL ```GROUP BY``` clauses can also be generated. I can perhaps use the supported SQL syntax ```GROUP BY 1,2,3,...``` to make the preprocessing simpler.
+
+### Result
+With the metric, no joins, and grouping, I can rewrite the aggregation queries to something as simple as this:
 
 ```
 SELECT PRODUCT_NAME, REVENUE
@@ -54,14 +68,8 @@ SELECT CUSTOMER_CITY, REVENUE
 ```
 
 ```
-SELECT STRFTIME('%Y/%m', ORDER_DATE)
+SELECT STRFTIME('%Y/%m', ORDER_DATE), REVENUE
 ```
-
-### Get rid of the joins
-The first thing that I'd get rid of are the joins. They are always the same. I'd like to define them in the SQL data model once and don't specify it in every query. I can perhaps use referential integrity constraints (primary keys and foreign keys) for the definition and preprocess the simplified queries to enrich them with the ```JOIN``` conditions inferred from the foreign keys. Check.
-
-### Remove the GROUP BYs
-The SQL ```GROUP BY``` clauses can also be generated. I can perhaps use the supported SQL syntax ```GROUP BY 1,2,3,...``` to make the preprocessing simpler. Check.
 
 ## Multiple aggregations
 The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? In SQL, I'd first do two queries. One for each product category. I'll use SQL views, because I'll need to join these queries later:
