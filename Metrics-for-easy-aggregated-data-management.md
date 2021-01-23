@@ -107,20 +107,20 @@ There are quite a few things to cut off. I'll need a new abstraction called metr
 
 ```
 CREATE METRIC "REVENUE (Home)" AS 
-        SELECT SUM(ORDER_QUANTITY * PRODUCT_PRICE)
-                WHERE PRODUCT_CATEGORY = 'Home';
+	SELECT SUM("ORDER_QUANTITY" * "PRODUCT_PRICE")
+    	    WHERE "PRODUCT_CATEGORY" = 'Home';
 ```
 
 ```
 CREATE METRIC "REVENUE (Outdoor)" AS 
-        SELECT SUM(ORDER_QUANTITY * PRODUCT_PRICE) 
-                WHERE PRODUCT_CATEGORY = 'Outdoor';
+	SELECT SUM("ORDER_QUANTITY" * "PRODUCT_PRICE") 
+    	    WHERE "PRODUCT_CATEGORY" = 'Outdoor';
 ```
 
 and then the final query would be:
 
 ```
-SELECT CUSTOMER_CITY, "REVENUE (Outdoor)", "REVENUE (Home)";
+SELECT "CUSTOMER_CITY", "REVENUE (Outdoor)", "REVENUE (Home)";
 ```
 
 If I need the aggregation by the ```ORDER_DATE```, I can simply reuse both metrics 
