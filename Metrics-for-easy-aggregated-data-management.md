@@ -109,9 +109,9 @@ SELECT O.CUSTOMER_CITY, SUM(O.ORDER_AMOUNT), SUM(H.ORDER_AMOUNT)
 
 I'll need a view for every ```PRODUCT_CATEGORY```. Moreover, If I want to aggregate the revenue by the ```ORDER_DATE``` instead of the ```CUSTOMER_CITY```, I'll need another set of views. 
 
-## Representing reusable aggregations with Metric
+### Metric's WHERE clause
 
-There are quite a few things to cut off. I'll need a new abstraction called metric here. I'd reuse SQL syntax here and do something like this:
+My new metric can support ```WHERE``` clause. Then the views and queries above would read like this: 
 
 ```
 CREATE METRIC "REVENUE (Home)" AS 
@@ -131,13 +131,13 @@ and then the final query would be:
 SELECT "CUSTOMER_CITY", "REVENUE (Outdoor)", "REVENUE (Home)";
 ```
 
-If I need the aggregation by the ```ORDER_DATE```, I can simply reuse both metrics 
+Moreover, if I'd need the aggregation by ```ORDER_DATE```, I can simply reuse both metrics 
 
 ```
 SELECT ORDER_DATE, "REVENUE (Outdoor)", "REVENUE (Home)";
 ```
 
-No views per query, and simple one-liners that reuse my definitions across multiple queries.
+No views per query, and simple one-liners that reuse my metrics across multiple queries. Beautiful!
 
 
 
