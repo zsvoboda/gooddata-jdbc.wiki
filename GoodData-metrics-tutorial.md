@@ -146,7 +146,33 @@ Search for _GoodData_ and select the _GoodData Workspace_ item.
 
 and fill your GoodData username and password on the next screen. Click _Finish_ and you are done.
 
- 
+# Connect your new datasource and open SQL editor
+
+The new datasource should appear in the left DBeaver pane. Right-click on it and select _Connect_ from the popup menu. After few seconds, you should be connected. 
+
+![](images/connection.png)
+
+Expand the connection item and you should see all CSV columns in the hierarchy under the new connection. 
+
+![](images/hierarchy.png) 
+
+Open a new SQL editor by right-clicking on the connection and selecting _SQL Editor_ from the popup menu.
+
+![](images/sql.editor.png) 
+
+# Execute queries
+
+Now you can execute the queries from the [article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F). The queries are also in this [script file](https://github.com/zsvoboda/gooddata-jdbc/blob/main/scripts/orders.maql)
+
+# Visualizing data in GoodData 
+
+After you create the metrics via executing all ```CREATE METRIC``` statements from the script, you can click on the _Analyze_ menu in GoodData browser window and visualize your data. 
+
+![](images/analyze.png)   
+
+# Learning more about GoodData
+
+Check out [GoodData Learn](https://www.gooddata.com/learn) for documentation, getting started guides, university courses, and community forum.
 
 
 
