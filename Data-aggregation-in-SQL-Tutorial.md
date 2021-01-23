@@ -1,4 +1,4 @@
-This tutorial describes how to run the SQL-based examples from [this article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F). 
+This tutorial describes how to run the SQL-based examples from [this article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F). You can also check a [GoodData XAE version](https://github.com/zsvoboda/gooddata-jdbc/wiki/GoodData-metrics-tutorial) of the queries below.
 
 # Files
 
