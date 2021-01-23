@@ -24,15 +24,15 @@ Download [DBeaver](https://dbeaver.io/download/) for your operating system and i
 
 Start DBeaver and create a new connection _Database / New Database Connection_
 
-![](dbeaver.new.connection.png)
+![](images/dbeaver.new.connection.png)
 
 # Select the SQlite database 
 
-![](dbeaver.select.sqllite.png)
+![](images/dbeaver.select.sqllite.png)
 
 # Select the ```orders.db``` file 
 
-![](dbeaver.orders.db.file.png)
+![](images/dbeaver.orders.db.file.png)
 
 
 
