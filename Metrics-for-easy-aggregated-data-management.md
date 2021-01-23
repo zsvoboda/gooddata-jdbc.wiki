@@ -50,10 +50,10 @@ CREATE METRIC "REVENUE" AS
 	SELECT SUM("ORDER_QUANTITY" * "PRODUCT_PRICE");
 ```
 
-### Get rid of the joins
+### Getting rid of the joins
 The next thing that I'd like to get rid of are the joins. They are always the same. I'd like to define them in the SQL data model once and don't specify it in every query. I can perhaps use referential integrity constraints (primary keys and foreign keys) for the definition and preprocess the simplified queries to enrich them with the ```JOIN``` conditions inferred from the foreign keys.
 
-### Remove the GROUP BYs
+### Removing the GROUP BYs
 The SQL ```GROUP BY``` clauses can also be generated. I can perhaps use the supported SQL syntax ```GROUP BY 1,2,3,...``` to make the preprocessing simpler.
 
 ### Result
@@ -72,7 +72,7 @@ SELECT STRFTIME('%Y/%m', ORDER_DATE), REVENUE
 ```
 
 ## Multiple aggregations in one query
-The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? In SQL, I'd first do two queries. One for each product category. I'll use SQL views, because I'll need to join these queries later:
+The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? In SQL, I'll first do two queries. One for each product category. I'll use SQL views because I'll need to join these queries later:
 
 ```
 CREATE VIEW REVENUE_HOME 
@@ -107,7 +107,7 @@ SELECT O.CUSTOMER_CITY, SUM(O.ORDER_AMOUNT), SUM(H.ORDER_AMOUNT)
 	GROUP BY O.CUSTOMER_CITY;         
 ```
 
-I'll need a view for every ```PRODUCT_CATEGORY```. Moreover, If I want to aggregate the revenue by the ```ORDER_DATE``` instead of the ```CUSTOMER_CITY```, I'll need another set of views. 
+I'll need a view for every ```PRODUCT_CATEGORY``` value. Moreover, If I want to aggregate the revenue by other columns (e.g. ```PRODUCT_NAME``` or ```ORDER_DATE```) instead of the ```CUSTOMER_CITY```, I need another set of views. 
 
 ### Metric's WHERE clause
 
@@ -137,7 +137,46 @@ Moreover, if I'd need the aggregation by ```ORDER_DATE```, I can simply reuse bo
 SELECT ORDER_DATE, "REVENUE (Outdoor)", "REVENUE (Home)";
 ```
 
-No views per query, and simple one-liners that reuse my metrics across multiple queries. Beautiful!
+Simple one-liners that reuse metrics across multiple aggregations unlike the SQL views above. Beautiful! 
+
+## Percentages and shares
+Another great opportunity for simplification is aggregation locking. The most frequent use-case is computing base for percentages and shares in one query with fractions. For example, computing a share of a certain product category for every city. I'll again start with the SQL implementation and use views for decomposing the complex query to multiple steps:
+
+First, I'll compute the total revenue per city:
+
+```
+CREATE VIEW REVENUE_BY_CITY 
+	AS SELECT CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS BASE_AMOUNT
+		FROM ORDER_LINES O
+			JOIN PRODUCT P
+				ON P.PRODUCT_ID = O.PRODUCT_ID 
+			JOIN CUSTOMER C
+				ON C.CUSTOMER_ID = O.CUSTOMER_ID 
+		GROUP BY CUSTOMER_CITY;
+```
+
+then I'll compute the ```PRODUCT_CATEGORY``` breakdowns of the revenue in different cities 
+
+```
+CREATE VIEW REVENUE_BY_PRODUCT_CATEGORY_AND_CITY 
+	AS SELECT PRODUCT_CATEGORY, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT
+		FROM ORDER_LINES O
+			JOIN PRODUCT P
+				ON P.PRODUCT_ID = O.PRODUCT_ID 
+			JOIN CUSTOMER C
+				ON C.CUSTOMER_ID = O.CUSTOMER_ID 
+		GROUP BY PRODUCT_CATEGORY, CUSTOMER_CITY;
+```
+
+and divide the ```ORDER_AMOUNT``` by the ```BASE_AMOUNT``` in both view join:
+
+```
+SELECT RPC.CUSTOMER_CITY, PRODUCT_CATEGORY, SUM(ORDER_AMOUNT), MAX(BASE_AMOUNT)
+	FROM REVENUE_BY_PRODUCT_CATEGORY_AND_CITY RPC
+		JOIN REVENUE_BY_CITY RC 
+			ON RC.CUSTOMER_CITY = RPC.CUSTOMER_CITY
+	GROUP BY RPC.CUSTOMER_CITY, PRODUCT_CATEGORY;
+```
 
 
 
