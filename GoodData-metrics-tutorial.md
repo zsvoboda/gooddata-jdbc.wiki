@@ -110,6 +110,49 @@ Make sure that the _Upload data from imported CSV files_ checkbox remains checke
 
 ![](images/publish.dialog.png)
 
+# Connect your GoodData workspace from DBeaver 
+
+## Download DBeaver
+
+Download [DBeaver](https://dbeaver.io/download/) for your operating system and install it. Browse the [DBeaver documentation](https://github.com/dbeaver/dbeaver/wiki) if you run into trouble. 
+
+## Download GoodData JDBC driver 
+
+Download the latest version of the [GoodData JDBC Driver](https://github.com/zsvoboda/gooddata-jdbc/releases) (check the assets list) and store the JDBC driver somewhere on your disk. 
+
+## Connect GoodData workspace from DBeaver
+
+Start DBeaver and create a new driver from _Database / Driver Manager_ menu. Click on _New_ button. 
+
+![](images/driver.manager.png)
+
+Fill the following values in the _Driver Manager_ dialog:
+
+- _Driver Name_: _GoodData Workspace_ 
+- _Class Name_: _com.gooddata.jdbc.driver.AfmDriver_
+- _URL Template_: _jdbc:gd://<your-gd-domain-name>/gdc/projects/<your-workspace-id>_
+    - _<your-gd-domain-name>_ is your GoodData FREE server name (e.g. ftyue..na.gooddata.com)
+    - _<your-workspace-id>_ is your GoodData workspace ID. A 32 character long hash from your GoodData browser URL (e.g. _c6twzq9razmtx5d1plhdlf27usf1j47e_)
+
+You also must reference the JDBC JAR file that you just downloaded by clicking on the _Add File_ button.
+
+![](images/driver.manager.dialog.png)
+
+Finally, use the new driver to create a new DBeaver connection by selecting the Start _Database / New Database Connection_ menu item.
+
+Search for _GoodData_ and select the _GoodData Workspace_ item. 
+
+![](images/new.connection.png)
+
+and fill your GoodData username and password on the next screen. Click _Finish_ and you are done.
+
+ 
+
+
+
+
+
+
 
 
 
