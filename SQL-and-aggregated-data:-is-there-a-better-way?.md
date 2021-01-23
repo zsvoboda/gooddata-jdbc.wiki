@@ -51,10 +51,10 @@ CREATE METRIC "REVENUE" AS
 	SELECT SUM("ORDER_QUANTITY" * "PRODUCT_PRICE");
 ```
 
-### Getting rid of the joins
+### Getting rid of JOINs
 The next thing that I'd like to get rid of are the joins. They are always the same. I'd like to define them in the SQL data model once and don't specify it in every query. I can perhaps use referential integrity constraints (primary keys and foreign keys) for the definition and preprocess the simplified queries to enrich them with the ```JOIN``` conditions inferred from the foreign keys.
 
-### Removing the GROUP BYs
+### Removing GROUP BYs
 The SQL ```GROUP BY``` clauses can also be generated. I can perhaps use the supported SQL syntax ```GROUP BY 1,2,3,...``` to make the preprocessing simpler.
 
 ### Result
