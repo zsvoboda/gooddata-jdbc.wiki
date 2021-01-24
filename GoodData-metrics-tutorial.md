@@ -1,4 +1,6 @@
-This tutorial describes how to run the metric-based examples from [this article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F). It uses [GoodData XAE](https://help.gooddata.com/doc/en/reporting-and-dashboards/maql-analytical-query-language/xae-extensible-analytics-engine). You can also check a [tutorial that shows the SQL version of the queries](https://github.com/zsvoboda/gooddata-jdbc/wiki/Data-aggregation-in-SQL-Tutorial).
+This tutorial describes how to run the metric-based examples from [this article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F). It uses [GoodData XAE](https://help.gooddata.com/doc/en/reporting-and-dashboards/maql-analytical-query-language/xae-extensible-analytics-engine). 
+
+You can also check a [tutorial that shows the SQL version of the queries here](https://github.com/zsvoboda/gooddata-jdbc/wiki/Data-aggregation-in-SQL-Tutorial).
 
 # Sign up with GoodData FREE
 Register for a new account with [GoodData FREE](https://www.gooddata.com/free).
@@ -173,6 +175,8 @@ After you create the metrics via executing all ```CREATE METRIC``` statements fr
 # Learning more about GoodData
 
 Check out [GoodData Learn](https://www.gooddata.com/learn) for documentation, getting started guides, university courses, and community forum.
+
+You can also read [this tutorial that shows the SQL version of the queries from this article](https://github.com/zsvoboda/gooddata-jdbc/wiki/Data-aggregation-in-SQL-Tutorial).
 
 
 
