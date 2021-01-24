@@ -207,7 +207,7 @@ Again, much simpler and both new metrics can be reused for computing the fractio
 
 # Summary
 
-My take is that the key problem is that SQL doesn't have any representation for aggregated numbers. Do you have any idea how to elegantly implement the metric in SQL? Do you know a product or technology that somewhat extends SQL with a concept similar to the metric concept described in this article? Write me over [email](mailto://zsvoboda@gmail.com). 
+My take is that the key problem is that SQL doesn't have any representation for aggregated numbers. Do you have any idea how to elegantly implement the metric in SQL? Do you know a product or technology that somewhat extends SQL with a concept similar to the metric concept described in this article? Write me over [email](mailto:zsvoboda@gmail.com?subject=gooddata-jdbc). 
 
 I use [GoodData MAQL](https://university.gooddata.com/getting-started-with-maql) syntax in this article. You can try this metric implementation yourself. Sign up for [FREE](https://www.gooddata.com/free) tier of GoodData platform. You can also use the experimental [JDBC driver](https://github.com/zsvoboda/gooddata-jdbc) that I wrote to create and execute metrics from a SQL query console like [DBeaver](https://dbeaver.io/) or [JetBrains DataGrip](https://www.jetbrains.com/datagrip]). 
 
