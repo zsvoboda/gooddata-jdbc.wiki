@@ -73,42 +73,21 @@ SELECT STRFTIME('%Y/%m', ORDER_DATE), REVENUE
 ```
 
 ## Multiple aggregations in one query
-The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? In SQL, I'll first do two queries. One for each product category. I'll use SQL views because I'll need to join these queries later:
+The simple SQL query generator idea looks interesting. But we can take it even further. What if I need to compute the ```REVENUE``` for two different product categories (e.g. ```'Home'```, and ```'Outdoor'```) and aggregate it by ```CUSTOMER_CITY```? The best way how to do this in SQL that I found so far is following:
 
 ```
-CREATE VIEW REVENUE_HOME 
-	AS SELECT PRODUCT_CATEGORY, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
-		FROM ORDER_LINES O 
+SELECT CUSTOMER_CITY, 
+		SUM(CASE WHEN PRODUCT_CATEGORY = 'Outdoor' THEN ORDER_QUANTITY * PRODUCT_PRICE END), 
+		SUM(CASE WHEN PRODUCT_CATEGORY = 'Home' THEN ORDER_QUANTITY * PRODUCT_PRICE END)
+	FROM ORDER_LINES O 
 			JOIN PRODUCT P 
-				ON P.PRODUCT_ID = O.PRODUCT_ID AND PRODUCT_CATEGORY = 'Home'
+				ON P.PRODUCT_ID = O.PRODUCT_ID
         	JOIN CUSTOMER C
 				ON C.CUSTOMER_ID = O.CUSTOMER_ID                  
-		GROUP BY PRODUCT_CATEGORY, CUSTOMER_CITY;
+		GROUP BY CUSTOMER_CITY; 
 ```
 
- and
-
-```
-CREATE VIEW REVENUE_OUTDOOR 
-	AS SELECT PRODUCT_CATEGORY, CUSTOMER_CITY, SUM(ORDER_QUANTITY * PRODUCT_PRICE) AS ORDER_AMOUNT 
-		FROM ORDER_LINES O 
-			JOIN PRODUCT P 
-				ON P.PRODUCT_ID = O.PRODUCT_ID AND PRODUCT_CATEGORY = 'Outdoor'
-        	JOIN CUSTOMER C
-				ON C.CUSTOMER_ID = O.CUSTOMER_ID                  
-		GROUP BY PRODUCT_CATEGORY, CUSTOMER_CITY;
-```
-
-Then I need to join both views together and aggregate them by the ```CUSTOMER_CITY```:
-
-```
-SELECT O.CUSTOMER_CITY, SUM(O.ORDER_AMOUNT), SUM(H.ORDER_AMOUNT)
-	FROM REVENUE_OUTDOOR O
-		JOIN REVENUE_HOME H ON H.CUSTOMER_CITY = O.CUSTOMER_CITY
-	GROUP BY O.CUSTOMER_CITY;         
-```
-
-I'll need a view for every ```PRODUCT_CATEGORY``` value. Moreover, If I want to aggregate the revenue by other columns (e.g. ```PRODUCT_NAME``` or ```ORDER_DATE```) instead of the ```CUSTOMER_CITY```, I need another set of views. 
+If I want to aggregate the revenue by other columns (e.g. ```PRODUCT_NAME``` or ```ORDER_DATE```) instead of the ```CUSTOMER_CITY```, I need another complex query. 
 
 ### Metric's WHERE clause
 
@@ -116,14 +95,12 @@ The metric can support ```WHERE``` clause. Then the views and queries above woul
 
 ```
 CREATE METRIC "REVENUE (Home)" AS 
-	SELECT SUM("ORDER_QUANTITY" * "PRODUCT_PRICE")
-    	    WHERE "PRODUCT_CATEGORY" = 'Home';
+	SELECT "REVENUE" WHERE "PRODUCT_CATEGORY" = 'Home';
 ```
 
 ```
 CREATE METRIC "REVENUE (Outdoor)" AS 
-	SELECT SUM("ORDER_QUANTITY" * "PRODUCT_PRICE") 
-    	    WHERE "PRODUCT_CATEGORY" = 'Outdoor';
+	SELECT "REVENUE" WHERE "PRODUCT_CATEGORY" = 'Outdoor';
 ```
 
 and then the final query would be:
@@ -138,7 +115,7 @@ Moreover, if I'd need the aggregation by ```ORDER_DATE```, I can simply reuse bo
 SELECT ORDER_DATE, "REVENUE (Outdoor)", "REVENUE (Home)";
 ```
 
-Simple one-liners that reuse metrics across multiple aggregations unlike the SQL views above. Beautiful! 
+Simple one-liners that reuse metrics across multiple aggregations unlike the complex SQL queries above. Beautiful! 
 
 ## Percentages and shares
 Another great opportunity for simplification is aggregation locking. The most frequent use-case is computing base for percentages and shares in one query with fractions. For example, computing a share of a certain product category for every city. I'll again start with the SQL implementation and use views for decomposing the complex query to multiple steps:
