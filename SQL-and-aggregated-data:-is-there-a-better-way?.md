@@ -158,7 +158,7 @@ SELECT RPC.CUSTOMER_CITY, PRODUCT_CATEGORY, SUM(ORDER_AMOUNT), MAX(BASE_AMOUNT),
 
 Again, I needed to create two very aggregation specific views and join them.
 
-Alternatively, if the target database supports analytics or window functions, this can be done in one query. Here is the PostgreSQL SQL:
+Alternatively, if the target database supports analytics/window functions, this can be done in one query:
 
 ```
 SELECT DISTINCT CUSTOMER_CITY, PRODUCT_CATEGORY,
