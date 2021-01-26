@@ -157,6 +157,20 @@ SELECT RPC.CUSTOMER_CITY, PRODUCT_CATEGORY, SUM(ORDER_AMOUNT), MAX(BASE_AMOUNT),
 ```
 
 Again, I needed to create two very aggregation specific views and join them.
+
+Alternatively, if the target database supports analytics or window functions, this can be done in one query. Here is the PostgreSQL SQL:
+
+```
+SELECT DISTINCT CUSTOMER_CITY, PRODUCT_CATEGORY,
+        SUM(ORDER_QUANTITY * PRODUCT_PRICE) over (PARTITION BY PRODUCT_CATEGORY, CUSTOMER_CITY) AS ORDER_AMOUNT,
+        SUM(ORDER_QUANTITY * PRODUCT_PRICE) over (PARTITION BY CUSTOMER_CITY) AS CITY_ORDER_AMOUNT
+    FROM ORDER_LINES O
+         JOIN PRODUCT P
+              ON P.PRODUCT_ID = O.PRODUCT_ID
+         JOIN CUSTOMER C
+              ON C.CUSTOMER_ID = O.CUSTOMER_ID
+    ORDER BY 1,2;
+``` 
   
 ### Metric's BY clause - forcing aggregation
 
