@@ -178,7 +178,9 @@ SELECT * FROM (
   WHERE ROWNUM = 1
   ORDER BY CUSTOMER_CITY, PERCENTAGE DESC;
 ``` 
-  
+
+By the way, there is a shorter option of the query that uses DISTINCT, but I'm not convinced about its performance.
+
 ### Metric's BY clause - forcing aggregation
 
 The metric can force (or lock) aggregation on a certain level. Let's create a metric that computes the total revenue by ```CUSTOMER_CITY```:
