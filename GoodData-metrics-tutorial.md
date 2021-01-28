@@ -164,7 +164,12 @@ Open a new SQL editor by right-clicking on the connection and selecting _SQL Edi
 
 # Execute queries
 
-Now you can execute the queries from the [article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F). The queries are also in this [script file](https://github.com/zsvoboda/gooddata-jdbc/blob/main/scripts/orders.maql)
+```
+CREATE METRIC "REVENUE" AS SELECT SUM("ORDER_QUANTITY" * "PRODUCT_PRICE");
+CREATE METRIC "QUANTITY" AS SELECT SUM("ORDER_QUANTITY");
+```
+
+Now you can execute additional queries from this [article](https://github.com/zsvoboda/gooddata-jdbc/wiki/SQL-and-aggregated-data:-is-there-a-better-way%3F). The queries are also in this [script file](https://github.com/zsvoboda/gooddata-jdbc/blob/main/scripts/orders.maql)
 
 # Visualizing data in GoodData 
 
